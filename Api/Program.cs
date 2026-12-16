@@ -56,6 +56,14 @@ var app=b.Build();
 app.UseExceptionHandler();
 app.UseHsts(); app.UseHttpsRedirection();
 app.Use(async (c,next)=>{c.Response.Headers["Cache-Control"]="no-store";c.Response.Headers["X-Content-Type-Options"]="nosniff";c.Response.Headers["X-Frame-Options"]="DENY";await next();});
+// Public UI assets contain no credentials or medical data; API remains authenticated.
+app.Use(async (c,next)=>{
+    if(!c.Request.Path.StartsWithSegments("/api") && !c.Request.Path.StartsWithSegments("/swagger"))
+        c.Response.Headers["Content-Security-Policy"]="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
+    await next();
+});
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseAuthentication();
 // Audit metadata only; never log bodies, tokens or clinical text.
 app.Use(async (c,next)=> { if(!c.Request.Path.StartsWithSegments("/api")){await next();return;} try{await next();} catch {c.Response.StatusCode=500;throw;} finally {try{var db=c.RequestServices.GetRequiredService<EmrDb>(); db.ChangeTracker.Clear(); var path=(c.GetEndpoint() as Microsoft.AspNetCore.Routing.RouteEndpoint)?.RoutePattern.RawText ?? "unmatched"; var resource=string.Join(",",c.Request.RouteValues.Values.Select(v=>Guid.TryParse(v?.ToString(),out var g)?g.ToString():"")); var a=new AuditRow{Id=Guid.NewGuid(),At=UtcMicroseconds(),Actor=c.User.FindFirstValue("sub")??"anonymous",Role=c.User.FindFirstValue("role")??"none",Action=c.Request.Method+" "+path,Resource=resource,Status=c.Response.StatusCode,RequestId=c.TraceIdentifier}; a.Tag=AuditTag(a,auditKey); db.Audit.Add(a);await db.SaveChangesAsync();}catch(Exception){app.Logger.LogError("Audit write failed: {RequestId}",c.TraceIdentifier);}} });

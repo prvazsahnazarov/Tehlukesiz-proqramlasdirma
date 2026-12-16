@@ -11,25 +11,25 @@ PASS POST patients: 400
 PASS POST patients: 403
 PASS POST patients: 201
 PASS registrar DTO
-PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9: 403
+PASS GET patients/f46765dd-f9dc-4af9-911b-1c7a07ab70ec: 403
 PASS GET doctors: 200
-PASS POST patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/assignments: 201
-PASS POST patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/assignments: 409
-PASS POST patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 403
-PASS POST patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 403
-PASS POST patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 201
-PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 200
+PASS POST patients/f46765dd-f9dc-4af9-911b-1c7a07ab70ec/assignments: 201
+PASS POST patients/f46765dd-f9dc-4af9-911b-1c7a07ab70ec/assignments: 409
+PASS POST patients/f46765dd-f9dc-4af9-911b-1c7a07ab70ec/records: 403
+PASS POST patients/f46765dd-f9dc-4af9-911b-1c7a07ab70ec/records: 403
+PASS POST patients/f46765dd-f9dc-4af9-911b-1c7a07ab70ec/records: 201
+PASS GET patients/f46765dd-f9dc-4af9-911b-1c7a07ab70ec/records: 200
 PASS authorized read
-PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 403
-PASS GET records/b5c5b7cb-ddd6-4a06-9626-7a46d36706a7: 403
-PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 403
-PASS GET records/b5c5b7cb-ddd6-4a06-9626-7a46d36706a7: 403
-PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 403
-PASS GET records/b5c5b7cb-ddd6-4a06-9626-7a46d36706a7: 403
-PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 403
-PASS GET records/b5c5b7cb-ddd6-4a06-9626-7a46d36706a7: 403
-PASS GET records/b5c5b7cb-ddd6-4a06-9626-7a46d36706a7: 200
-PASS GET patients/29bc53fb-1e50-4b97-b6d3-6372d0635c6c/records: 403
+PASS GET patients/f46765dd-f9dc-4af9-911b-1c7a07ab70ec/records: 403
+PASS GET records/b60f5c32-c68c-4925-a842-2cb00399bcde: 403
+PASS GET patients/f46765dd-f9dc-4af9-911b-1c7a07ab70ec/records: 403
+PASS GET records/b60f5c32-c68c-4925-a842-2cb00399bcde: 403
+PASS GET patients/f46765dd-f9dc-4af9-911b-1c7a07ab70ec/records: 403
+PASS GET records/b60f5c32-c68c-4925-a842-2cb00399bcde: 403
+PASS GET patients/f46765dd-f9dc-4af9-911b-1c7a07ab70ec/records: 403
+PASS GET records/b60f5c32-c68c-4925-a842-2cb00399bcde: 403
+PASS GET records/b60f5c32-c68c-4925-a842-2cb00399bcde: 200
+PASS GET patients/78658f12-0564-47ab-8096-a3c6ff4a075c/records: 403
 PASS GET audit: 403
 PASS GET audit: 200
 PASS denied request audited
@@ -38,8 +38,8 @@ PASS GET audit/verify: 200
 PASS audit integrity
 PASS POST auth/logout: 204
 PASS GET me: 401
-PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9: 200
-PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9: 200
+PASS GET patients/f46765dd-f9dc-4af9-911b-1c7a07ab70ec: 200
+PASS GET patients/f46765dd-f9dc-4af9-911b-1c7a07ab70ec: 200
 PASS doctor basic patient DTO
 PASS POST auth/login: 200
 PASS GET patients: 200

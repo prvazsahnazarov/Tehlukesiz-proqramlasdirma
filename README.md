@@ -2,6 +2,16 @@
 
 Mövzu 5 | ASP.NET Core Web API, C#, .NET 10 LTS, Entity Framework Core, PostgreSQL 17.12. Yalnız sintetik tədris məlumatları.
 
+## MedLedger — yeni vizual panel
+
+Bu buraxılış əvvəlki API-ni saxlayır və ona responsive HTML/CSS/JavaScript paneli əlavə edir. Brauzer ünvanı: **https://localhost:7043/**. Swagger: **https://localhost:7043/swagger**.
+
+Əvvəlki variant artıq kompüterinizdə işləyirsə, API terminalını Ctrl+C ilə dayandırın. Yeni ZIP-in içindəki EMR_Final qovluğunun fayllarını mövcud layihə qovluğuna kopyalayıb üstündən yazın. **.local qovluğunu və User Secrets-i silməyin**; mövcud DB və parollar orada saxlanılır. Sonra START.cmd açın. Directory.Build.props ilə portativ DLL rejimi layihəyə daxil edilib. Bu, Windows-un Application Control siyasətini dəyişmir. Siyasət icranı rədd edərsə, administrator ilə yoxlayın.
+
+Panelin giriş ekranında demo hesabı seçib onun lokal parolunu daxil edin. Parolları yalnız öz terminalınızda `dotnet user-secrets list --project Api` ilə əldə edin. Ekran paylaşmazdan əvvəl secret çıxışını bağlayın. Panel tokeni yalnız yaddaşda saxlayır; səhifə yenilənəndə giriş yenidən tələb olunur.
+
+Müəllim üçün addım-addım canlı nümayiş: docs/UI.md. Real brauzer sınağının çıxışı TestResults/ui-tests.txt, ekran görüntüləri TestResults/UI qovluğunda.
+
 ## Windows-da işə sal (SQL Server lazım deyil)
 
 1. ZIP-i tam çıxart, məsələn `C:\EMR_Final`. İçində Api, Tests, docs, START.cmd və Setup.ps1 olmalıdır.
@@ -9,7 +19,7 @@ Mövzu 5 | ASP.NET Core Web API, C#, .NET 10 LTS, Entity Framework Core, Postgre
    `powershell -NoProfile -ExecutionPolicy Bypass -File .\Start.ps1`
 3. İlk dəfə .NET paketləri və 17.12 x64 portativ PostgreSQL test binariləri yüklənir (internet lazımdır). PostgreSQL arxivinin SHA-256 heşi yoxlanılır; DB yalnız 127.0.0.1:55432 ünvanında açılır, SCRAM parolları avtomatik yaradılır. PostgreSQL ayrıca installer, Docker, SQL Server, GitHub Copilot və SSMS tələb etmir. Windows x64, .NET 10 ASP.NET Core runtime, .NET SDK 10 və ya 11, Windows tar.exe tələb olunur. Portativ binarilərin Windows-da işə düşməsi bu sənədi yaradan Linux mühitində ayrıca yoxlanmayıb.
 4. HTTPS sertifikatının etibar edilməsini soruşarsa, lokal developer sertifikatı üçün təsdiq et. Sonra terminalda `Now listening on https://localhost:7043` görünməlidir.
-5. Brauzerdə https://localhost:7043/swagger aç. Terminalı bağlama.
+5. Brauzerdə https://localhost:7043/ aç (vizual panel). Swagger ayrıca /swagger ünvanındadır. Terminalı bağlama.
 6. Demo hesablarının parolları yalnız lokal User Secrets-də saxlanılır. Digər terminalda həmin qovluqdan `dotnet user-secrets list --project Api` əmri ilə lokal parollara bax. Bu çıxışı paylaşma; JWT/AES/audit və DB parolları da içindədir. Hesablar admin, registrar, doctor_a, doctor_b, auditor; uyğun parol EMR_SEED_ prefiksi ilə saxlanır.
 7. API işləyərkən TEST.cmd aç, yaxud ikinci terminalda `powershell -NoProfile -ExecutionPolicy Bypass -File .\Test.ps1` yaz. Test sonundakı rate-limit səbəbindən təkrar sınaqdan əvvəl 60 saniyə gözlə və ya API-ni yenidən başlat.
 8. Dayandırmaq üçün API terminalında Ctrl+C bas, sonra STOP-DATABASE.cmd aç.

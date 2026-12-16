@@ -1,0 +1,15 @@
+PASS Real HTTPS server serves UI with CSP
+PASS Registrar login and role navigation
+PASS Registrar creates patient through UI
+PASS Registrar assigns doctor through API
+PASS Logout clears UI patient content
+PASS Assigned doctor creates and reads clinical record
+PASS Other doctor patient list excludes assigned patient
+PASS Real direct IDOR probe returns 403
+PASS Anonymous API probe returns 401
+PASS Admin creates account via UI
+PASS Auditor sees real events and HMAC intact
+PASS Audit filter shows denied events
+PASS 390px responsive navigation, no document overflow
+PASS No browser console script/CSP errors
+14 UI checks passed.

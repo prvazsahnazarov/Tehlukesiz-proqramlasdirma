@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#122d36">
+<title>MedLedger — Təhlükəsiz EMR</title>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main id="login" class="login">
+  <section class="login-brand">
+    <div class="brand"><span class="brand-mark">+</span><span>MedLedger<small>ELEKTRON TİBB SİSTEMİ</small></span></div>
+    <div class="brand-content">
+      <div class="visual-card" aria-hidden="true">
+        <div class="visual-head"><div class="visual-dot"></div><div class="visual-lines"><i></i><i></i></div><div class="visual-shield">✓</div></div>
+        <div class="visual-body"><div class="visual-pulse"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="visual-bars"><i></i><i></i><i></i></div></div>
+        <div class="visual-footer"><span>HTTPS</span><span>AES-256</span><span>JWT</span></div>
+      </div>
+      <h1>Tibbi məlumatlar.<br><span>Təhlükəsiz idarəetmə.</span></h1>
+      <p>Pasiyentlər, həkimlər və tibbi qeydlər üçün vahid, rol əsaslı elektron sistem.</p>
+    </div>
+    <div class="brand-footer"><span class="live-dot"></span> Lokal tədris mühiti <span>2026</span></div>
+  </section>
+  <section class="login-main">
+    <div class="login-form-wrap">
+      <div class="mobile-brand brand"><span class="brand-mark">+</span><span>MedLedger</span></div>
+      <p class="eyebrow">İŞÇİ PORTALI</p>
+      <h2>Xoş gəlmisiniz</h2>
+      <p class="muted">Sistemə daxil olmaq üçün hesabınızı seçin.</p>
+      <form id="login-form" class="form-stack">
+        <label for="login-user">İstifadəçi hesabı</label>
+        <input id="login-user" name="username" list="accounts" autocomplete="username" maxlength="80" placeholder="registrar" required>
+        <datalist id="accounts"><option value="registrar">Qeydiyyatçı</option><option value="doctor_a">Həkim A</option><option value="doctor_b">Həkim B</option><option value="admin">Administrator</option><option value="auditor">Auditor</option></datalist>
+        <label for="login-password">Parol</label>
+        <div class="password-field"><input id="login-password" name="password" type="password" required autocomplete="current-password" maxlength="128" placeholder="Hesabın parolu"><button type="button" id="show-password" aria-label="Parolu göstər">Göstər</button></div>
+        <div id="login-error" role="alert" class="message error" hidden></div>
+        <button class="button primary login-submit" type="submit">Sistemə daxil ol <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="demo-picker"><span class="small-label">DEMO HESABLARI</span><div class="account-buttons"><button data-account="registrar">Qeydiyyatçı</button><button data-account="doctor_a">Həkim A</button><button data-account="doctor_b">Həkim B</button><button data-account="admin">Admin</button><button data-account="auditor">Auditor</button></div><p>Parolları lokal User Secrets çıxışından əldə edin. Real pasiyent məlumatı daxil etməyin.</p></div>
+      <a class="swagger-link" href="/swagger" target="_blank" rel="noopener">Swagger / OpenAPI <span>↗</span></a>
+    </div>
+  </section>
+</main>
+<div id="app" class="shell" hidden>
+  <aside id="sidebar" class="sidebar">
+    <div class="brand"><span class="brand-mark">+</span><span>MedLedger<small>ELEKTRON TİBB SİSTEMİ</small></span></div>
+    <div class="workspace"><span class="workspace-mark">M</span><div><strong>Tibb müəssisəsi</strong><small>Lokal demo</small></div></div>
+    <nav id="navigation" aria-label="Əsas menyu"></nav>
+    <div class="sidebar-bottom"><a class="nav-link" href="/swagger" target="_blank" rel="noopener"><span class="nav-icon">⌘</span> Swagger API <span class="nav-end">↗</span></a><div class="sidebar-safe"><span class="live-dot"></span><div>HTTPS bağlantısı<small>JWT sessiyası</small></div></div></div>
+  </aside>
+  <div class="main-area">
+    <header class="topbar">
+      <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="Menyunu aç" aria-expanded="false">☰</button>
+      <div class="breadcrumb">MedLedger <span>/</span> <strong id="breadcrumb">İcmal</strong></div>
+      <div class="top-right"><span class="connection"><i class="live-dot"></i> Lokal API</span><div class="profile"><span id="profile-icon" class="avatar">U</span><div><strong id="profile-name"></strong><small id="profile-role"></small></div></div><button class="button ghost logout" data-action="logout" title="Hesabdan çıx">Çıxış <span>↗</span></button></div>
+    </header>
+    <main id="page" class="page" tabindex="-1"></main>
+    <footer class="app-footer">MedLedger · C# / ASP.NET Core · PostgreSQL <span>Yalnız sintetik məlumatlarla nümayiş</span></footer>
+  </div>
+</div>
+<dialog id="modal" class="modal"><div id="modal-content"></div></dialog>
+<div id="toast" class="toast" hidden role="status"></div>
+</body>
+</html>
