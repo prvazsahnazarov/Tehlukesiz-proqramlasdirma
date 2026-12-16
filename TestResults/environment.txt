@@ -1,0 +1,49 @@
+.NET SDK:
+ Version:           10.0.405
+ Commit:            13555f31c6
+ Workload version:  10.0.400-manifests.66f4e42f
+ MSBuild version:   18.9.25+13555f31c
+
+Runtime Environment:
+ OS Name:     debian
+ OS Version:  13
+ OS Platform: Linux
+ RID:         linux-x64
+ Base Path:   /tmp/emr-sdk/sdk/10.0.405/
+
+.NET workloads installed:
+There are no installed workloads to display.
+Configured to use workload sets when installing new manifests.
+No workload sets are installed. Run "dotnet workload restore" to install a workload set.
+
+Host:
+  Version:      10.0.16
+  Architecture: x64
+  Commit:       70751fcf86
+
+.NET SDKs installed:
+  10.0.405 [/tmp/emr-sdk/sdk]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 10.0.16 [/tmp/emr-sdk/shared/Microsoft.AspNetCore.App]
+  Microsoft.NETCore.App 10.0.16 [/tmp/emr-sdk/shared/Microsoft.NETCore.App]
+
+Other architectures found:
+  None
+
+Environment variables:
+  Not set
+
+global.json file:
+  Not found
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download
+postgres (PostgreSQL) 17.12
+
+Test date: 2026-12-16
+Actual environment: Debian Linux x64, real PostgreSQL server (SCRAM, app role), trusted HTTPS development certificate.
+Windows PowerShell bootstrap script not executed on Windows.

@@ -1,0 +1,81 @@
+PASS POST auth/login: 200
+PASS POST auth/login: 200
+PASS POST auth/login: 200
+PASS POST auth/login: 200
+PASS POST auth/login: 200
+PASS GET patients: 401
+PASS GET patients: 401
+PASS POST auth/login: 401
+PASS POST patients: 400
+PASS POST patients: 400
+PASS POST patients: 403
+PASS POST patients: 201
+PASS registrar DTO
+PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9: 403
+PASS GET doctors: 200
+PASS POST patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/assignments: 201
+PASS POST patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/assignments: 409
+PASS POST patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 403
+PASS POST patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 403
+PASS POST patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 201
+PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 200
+PASS authorized read
+PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 403
+PASS GET records/b5c5b7cb-ddd6-4a06-9626-7a46d36706a7: 403
+PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 403
+PASS GET records/b5c5b7cb-ddd6-4a06-9626-7a46d36706a7: 403
+PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 403
+PASS GET records/b5c5b7cb-ddd6-4a06-9626-7a46d36706a7: 403
+PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9/records: 403
+PASS GET records/b5c5b7cb-ddd6-4a06-9626-7a46d36706a7: 403
+PASS GET records/b5c5b7cb-ddd6-4a06-9626-7a46d36706a7: 200
+PASS GET patients/29bc53fb-1e50-4b97-b6d3-6372d0635c6c/records: 403
+PASS GET audit: 403
+PASS GET audit: 200
+PASS denied request audited
+PASS no clinical text in audit
+PASS GET audit/verify: 200
+PASS audit integrity
+PASS POST auth/logout: 204
+PASS GET me: 401
+PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9: 200
+PASS GET patients/14911aae-d2ca-4d77-bcaf-817c954ed4d9: 200
+PASS doctor basic patient DTO
+PASS POST auth/login: 200
+PASS GET patients: 200
+PASS other doctor's list excludes patient
+PASS GET users: 200
+PASS no password/hash in user DTO
+PASS GET me: 200
+PASS GET me: 401
+PASS GET me: 401
+PASS GET me: 401
+PASS POST users: 201
+PASS POST auth/login: 401
+PASS POST auth/login: 401
+PASS POST auth/login: 401
+PASS POST auth/login: 401
+PASS POST auth/login: 401
+PASS POST auth/login: 401
+PASS record exists in PostgreSQL
+PASS DB stores ciphertext, not plaintext
+PASS AES-GCM decrypt matches
+PASS AES-GCM rejects modified ciphertext
+PASS AES-GCM rejects cross-field substitution
+PASS least-privilege database denies mutation: UPDATE
+PASS least-privilege database denies mutation: DELETE
+PASS least-privilege database denies mutation: DELETE
+PASS LAB BEFORE: unrestricted DTO exposes fictional diagnosis
+PASS LAB AFTER: projected DTO omits diagnosis
+PASS LAB BEFORE: ID-only lookup exposes other doctor's fictional record
+PASS LAB AFTER: resource ownership predicate rejects
+PASS LAB BEFORE: concatenation changes synthetic SQL predicate
+PASS LAB AFTER: parameter treats SQL text as literal
+PASS audit trigger rejects modification even by owner
+PASS HTTP redirects to HTTPS
+PASS security response headers
+PASS body limit 413
+PASS GET audit/verify: 200
+PASS audit integrity after expanded tests
+PASS rate limit returns 429
+80 checks passed.
