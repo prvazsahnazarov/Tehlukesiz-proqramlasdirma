@@ -1,0 +1,9 @@
+.vs/
+**/bin/
+**/obj/
+*.user
+*.pfx
+*.pem
+*.key
+.env
+test-results.txt
